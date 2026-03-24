@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ 'Editar' if article else 'Nuevo' }} artículo</h1>
+<form method="post">
+    <label>Título:<br><input name="title" value="{{ article.title if article else '' }}" required></label><br>
+    <label>Contenido:<br><textarea name="content" rows="10" cols="60" required>{{ article.content if article else '' }}</textarea></label><br>
+    <label>Fecha publicación (YYYY-MM-DD):<br><input name="pub_date" value="{{ article.pub_date if article else '' }}"></label><br>
+    <button type="submit">Guardar</button>
+    <a href="{{ url_for('main.admin_dashboard') }}">Cancelar</a>
+</form>
+{% endblock %}

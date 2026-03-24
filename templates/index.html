@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Publicaciones</h1>
+<ul>
+    {% for art in articles %}
+        <li><a href="{{ url_for('main.article', article_id=art.id) }}">{{ art.title }}</a> ({{ art.pub_date }})</li>
+    {% else %}
+        <li>No hay artículos publicados aún.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
